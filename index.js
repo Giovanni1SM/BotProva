@@ -1,9 +1,9 @@
 const { Client, GatewayIntentBits } = require("discord.js");
 const axios = require('axios');
+const config = require('./config.json');
 
 const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent] });
-const DISCORD_TOKEN = "MTEwNzM1NTM3Njc4MjkzNDExNw.Gbtxb4.tycAgL2xknVRoZeB80P-tAF2Sc5gZTX13beKXc"; // da Discord Developer Portal
-const GOOGLE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyOT6JWRPG-u2x_UJlNNo_6saJWpYQZapSoJxjg7CQ2tXrKiFUc2_uUSiZf0hj_VUok9g/exec"; // il tuo script GAS
+const GOOGLE_APPS_SCRIPT_URL = config.script; // il tuo script GAS
 const PREFIX = '!';
 
 client.on('ready', () => {
@@ -59,4 +59,4 @@ client.on('messageCreate', async (message) => {
 });
 
 // Avvia il bot
-client.login(DISCORD_TOKEN);
+client.login(config.token);
